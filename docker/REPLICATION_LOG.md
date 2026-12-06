@@ -4,13 +4,13 @@ year: 2025
 repo: JixinGao__HR2-KILO
 url: https://github.com/JixinGao/HR2-KILO
 commit: bb97dcb
-paper: HR^2-KILO: A High-Rate, Robust, Kinematic-Inertial-LiDAR Odometry for Humanoid Robots
+paper: "HR^2-KILO: A High-Rate, Robust, Kinematic-Inertial-LiDAR Odometry for Humanoid Robots"
 languages: C++, Python
 ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/livox_ros_driver/ (msg-only pkg), docker/launch/hr2kilo_headless.launch, docker/launch/fastlio_headless.launch, docker/run_demo.sh, docker/eval_traj.py, docker/fetch_data.sh
 base_image: ros:noetic
-gpu_required: no
+gpu_required: "no"
 data: downloaded authors' HR2-KILO dataset bags from public Google Drive (run.bag 370 MB, spin.bag 239 MB, short_corridor.bag 1.3 GB)
 demo: replays the Unitree G1 bags at 1x through HR2-KILO (10 Hz and high-rate (H) output) and the FAST-LIO2 baseline, records odometry, prints end-to-end (start=end) Z/3D error, output rate and time/scan
 run_command: docker build --progress=plain -t osrr/jixingao__hr2-kilo:demo . && docker/fetch_data.sh $DATA run spin && docker run --rm --name osrr_hr2kilo -e ROS_DOMAIN_ID=264 -v $DATA:/data osrr/jixingao__hr2-kilo:demo
@@ -20,7 +20,7 @@ fixes: livox_ros_driver replaced by message-only package (bags use livox_ros_dri
 image_size: 4.33 GB
 build_minutes: 12
 work_minutes: 55
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
