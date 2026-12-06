@@ -33,3 +33,10 @@ containing this repo (the repo also ships a small `include/jsk_recognition_msgs`
   end-to-end (start=end) error, Z error, output rate; prints `[demo] RESULT: PASS|FAIL`.
 - `docker build --progress=plain -t osrr/jixingao__hr2-kilo:demo .`
 - `docker run --rm --name osrr_hr2kilo -e ROS_DOMAIN_ID=264 -v $DATA:/data osrr/jixingao__hr2-kilo:demo`
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/jixingao__hr2-kilo:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/jixingao__hr2-kilo:demo osrr/jixingao__hr2-kilo:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
