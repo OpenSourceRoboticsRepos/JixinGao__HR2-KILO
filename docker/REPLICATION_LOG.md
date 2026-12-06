@@ -90,7 +90,8 @@ here on a shared host with load 4.6-14.
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/RAL/2025/repos/JixinGao__HR2-KILO
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/JixinGao__HR2-KILO.git
+cd JixinGao__HR2-KILO
 docker build --progress=plain -t osrr/jixingao__hr2-kilo:demo .
 docker/fetch_data.sh $DATA run spin            # + short_corridor long_corridor (1.3 / 4.3 GB)
 docker run --rm --name osrr_hr2kilo -e ROS_DOMAIN_ID=264 -v $DATA:/data osrr/jixingao__hr2-kilo:demo        # run + spin, ~9 min
